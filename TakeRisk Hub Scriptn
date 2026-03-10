@@ -1,0 +1,225 @@
+-- Script Name: TakeRisk Hub  
+-- Game: Tha Bronx 3  
+-- Features: Infinite Money, Dupe, Auto Kill, Teleport, Gun Dupe  
+-- Compatibility: PC & Mobile  
+-- Creator: TakeRisk Hub
+
+local Players = game:GetService("Players")  
+local Player = Players.LocalPlayer  
+local Character = Player.Character or Player.CharacterAdded:Wait()  
+local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")  
+local RS = game:GetService("RunService")
+
+local isClient = RS.Heartbeat:Connect(function() end)
+
+local MoneyValue = 0  
+local DupeAmount = 1000  
+local AutoKillEnabled = false  
+local TeleportLocation = Vector3.new(0, 0, 0)  
+local MenuThemeColor = Color3.fromRGB(255, 0, 0) -- Red
+
+-- Infinite Money (Client-side, visual only)  
+local function addMoney(amount)  
+MoneyValue = MoneyValue + amount  
+print("Money:", MoneyValue)  
+end
+
+-- Dupe (Placeholder - Actual dupe exploits are complex and often game-specific)  
+local function dupeItems()  
+print("Attempting to dupe items with amount:", DupeAmount)  
+-- In a real scenario, this would involve interacting with game systems to duplicate items  
+end
+
+-- Auto Kill (Client-side, requires exploiting server-side damage)  
+local function autoKill()  
+if AutoKillEnabled then  
+local function killTarget(target)  
+if target and target.Parent and target.Parent:FindFirstChild("Humanoid") and target.Parent.Humanoid.Health > 0 then  
+-- This is a placeholder. Actual killing requires exploiting server events or character manipulation.  
+-- For a true FE script, this would be much more involved and game-specific.  
+print("Killing:", target.Parent.Name)  
+-- Example: Attempting to set humanoid health to 0 (often patched)  
+-- target.Parent.Humanoid.Health = 0  
+end  
+end
+
+Players.PlayerAdded:Connect(function(player)  
+player.CharacterAdded:Connect(function(character)  
+local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")  
+if humanoidRootPart and humanoidRootPart ~= HumanoidRootPart then  
+killTarget(humanoidRootPart)  
+end  
+end)  
+end)
+
+for _, player in ipairs(Players:GetPlayers()) do  
+if player.Name ~= Player.Name then  
+local character = player.Character  
+if character then  
+local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")  
+if humanoidRootPart then  
+killTarget(humanoidRootPart)  
+end  
+end  
+end  
+end  
+end  
+end
+
+-- Teleport (Client-side, requires exploiting server-side movement)  
+local function teleport()  
+-- This is a placeholder. True teleporting requires manipulating server-side Position or CFrame.  
+-- For FE, this often involves exploiting remote events.  
+print("Attempting to teleport to:", TeleportLocation)  
+-- Example: Setting local CFrame (often patched for FE)  
+-- HumanoidRootPart.CFrame = CFrame.new(TeleportLocation)  
+end
+
+-- Gun Dupe (Server-sided exploit - HIGHLY DETECTABLE)  
+local function dupeGuns()  
+print("Attempting to dupe guns. This is highly detectable!")  
+-- This is a placeholder and requires knowledge of the game's specific gun system and exploitable remote events.  
+-- Example concept: Find a remote event to purchase guns and spam it excessively.  
+local ReplicatedStorage = game:GetService("ReplicatedStorage")  
+local RemoteEvent = ReplicatedStorage:FindFirstChild("PurchaseGunEvent") -- Replace with the actual event name
+
+if RemoteEvent then  
+for i = 1, 100 do -- Attempt to dupe 100 times  
+RemoteEvent:FireServer("GunID123") -- Replace "GunID123" with an actual gun identifier  
+wait(0.1)  
+end  
+print("Gun dupe attempt finished.")  
+else  
+print("Could not find the gun purchase remote event.")  
+end  
+end
+
+  
+-- Menu Creation (Simplified FE Menu)  
+local screenGui = Instance.new("ScreenGui")  
+screenGui.Name = "TakeRiskHubGui"  
+screenGui.Parent = Player:WaitForChild("PlayerGui")
+
+local mainFrame = Instance.new("Frame")  
+mainFrame.Name = "MainFrame"  
+mainFrame.BackgroundTransparency = 0.3  
+mainFrame.BackgroundColor3 = MenuThemeColor  
+mainFrame.Size = UDim2.new(0.2, 0, 0.4, 0)  
+mainFrame.Position = UDim2.new(0.01, 0, 0.01, 0)  
+mainFrame.BorderSizePixel = 0  
+mainFrame.Parent = screenGui
+
+local titleLabel = Instance.new("TextLabel")  
+titleLabel.Name = "TitleLabel"  
+titleLabel.Text = "TakeRisk Hub"  
+titleLabel.TextSize = 24  
+titleLabel.Font = Enum.Font.SourceSansBold  
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)  
+titleLabel.BackgroundTransparency = 1  
+titleLabel.Size = UDim2.new(1, 0, 0.2, 0)  
+titleLabel.Position = UDim2.new(0, 0, 0, 0)  
+titleLabel.Parent = mainFrame
+
+local moneyButton = Instance.new("TextButton")  
+moneyButton.Name = "AddMoneyButton"  
+moneyButton.Text = "Add Money"  
+moneyButton.Size = UDim2.new(0.9, 0, 0.1, 0)  
+moneyButton.Position = UDim2.new(0.05, 0, 0.25, 0)  
+moneyButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)  
+moneyButton.TextColor3 = Color3.fromRGB(255, 255, 255)  
+moneyButton.Parent = mainFrame  
+moneyButton.MouseButton1Click:Connect(function()  
+addMoney(1000000) -- Add a large amount for demonstration  
+end)
+
+local dupeButton = Instance.new("TextButton")  
+dupeButton.Name = "DupeButton"  
+dupeButton.Text = "Dupe Items"  
+dupeButton.Size = UDim2.new(0.9, 0, 0.1, 0)  
+dupeButton.Position = UDim2.new(0.05, 0, 0.37, 0)  
+dupeButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)  
+dupeButton.TextColor3 = Color3.fromRGB(255, 255, 255)  
+dupeButton.Parent = mainFrame  
+dupeButton.MouseButton1Click:Connect(function()  
+dupeItems()  
+end)
+
+local autoKillToggle = Instance.new("TextButton")  
+autoKillToggle.Name = "AutoKillToggle"  
+autoKillToggle.Text = "Auto Kill: OFF"  
+autoKillToggle.Size = UDim2.new(0.9, 0, 0.1, 0)  
+autoKillToggle.Position = UDim2.new(0.05, 0, 0.49, 0)  
+autoKillToggle.BackgroundColor3 = Color3.fromRGB(50, 50, 50)  
+autoKillToggle.TextColor3 = Color3.fromRGB(255, 255, 255)  
+autoKillToggle.Parent = mainFrame  
+autoKillToggle.MouseButton1Click:Connect(function()  
+AutoKillEnabled = not AutoKillEnabled  
+if AutoKillEnabled then  
+autoKillToggle.Text = "Auto Kill: ON"  
+autoKill() -- Start auto kill immediately  
+else  
+autoKillToggle.Text = "Auto Kill: OFF"  
+end  
+end)
+
+local teleportButton = Instance.new("TextButton")  
+teleportButton.Name = "TeleportButton"  
+teleportButton.Text = "Teleport"  
+teleportButton.Size = UDim2.new(0.9, 0, 0.1, 0)  
+teleportButton.Position = UDim2.new(0.05, 0, 0.61, 0)  
+teleportButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)  
+teleportButton.TextColor3 = Color3.fromRGB(255, 255, 255)  
+teleportButton.Parent = mainFrame  
+teleportButton.MouseButton1Click:Connect(function()  
+-- Set a default teleport location for demonstration  
+TeleportLocation = Vector3.new(100, 50, 200)  
+teleport()  
+end)
+
+local gunDupeButton = Instance.new("TextButton")  
+gunDupeButton.Name = "GunDupeButton"  
+gunDupeButton.Text = "Dupe Guns"  
+gunDupeButton.Size = UDim2.new(0.9, 0, 0.1, 0)  
+gunDupeButton.Position = UDim2.new(0.05, 0, 0.73, 0)  
+gunDupeButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)  
+gunDupeButton.TextColor3 = Color3.fromRGB(255, 255, 255)  
+gunDupeButton.Parent = mainFrame  
+gunDupeButton.MouseButton1Click:Connect(function()  
+dupeGuns()  
+end)
+
+-- Ensure auto kill runs if enabled on startup (not applicable here as it's toggled)
+
+print("TakeRisk Hub script loaded!")
+
+-- Theme colors applied to the main frame and will influence other elements if set  
+mainFrame.BackgroundColor3 = MenuThemeColor  
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255) -- White text for visibility  
+moneyButton.BackgroundColor3 = Color3.fromRGB(80, 0, 0) -- Darker red  
+dupeButton.BackgroundColor3 = Color3.fromRGB(80, 0, 0)  
+autoKillToggle.BackgroundColor3 = Color3.fromRGB(80, 0, 0)  
+teleportButton.BackgroundColor3 = Color3.fromRGB(80, 0, 0)  
+gunDupeButton.BackgroundColor3 = Color3.fromRGB(80, 0, 0)
+
+-- Basic drag functionality for the menu  
+local dragging = false  
+local dragOffset = Vector2.new(0, 0)
+
+mainFrame.InputBegan:Connect(function(input)  
+if input.UserInputType == Enum.UserInputType.MouseButton1 then  
+dragging = true  
+dragOffset = input.Position - mainFrame.AbsolutePosition  
+end  
+end)
+
+mainFrame.InputChanged:Connect(function(input)  
+if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then  
+mainFrame.Position = UDim2.new(0, input.Position.X - dragOffset.X, 0, input.Position.Y - dragOffset.Y)  
+end  
+end)
+
+mainFrame.InputEnded:Connect(function(input)  
+if input.UserInputType == Enum.UserInputType.MouseButton1 then  
+dragging = false  
+end  
+end)  
